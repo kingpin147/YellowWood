@@ -1,55 +1,27 @@
-# Implementation Plan: YellowWood Platform
+# Implementation Plan - YellowWood Triage Finalization
 
-This document outlines the phased implementation strategy for the YellowWood investment platform, as defined by the technical flow and layout specifications.
+This plan synchronizes the Velo logic with the current UI state (y1-y9) and the "Full Wants" verbatim spec.
 
-## Phase 1: Foundation & Header (Status: In Progress)
-- [x] **Project Scoping**: Define actors and architecture ([README.md](file:///d:/nouman%20wix%20code/YellowWood/README.md)).
-- [/] **Header Setup**: Implement `thesisName`, `dealTypes` (chips), `minimumMatchThreshold`, and `autoSuppressLowMatch`.
-- [ ] **Visibility Logic**: Map `#minorityContainer` and `#controlContainer` to display based on `dealTypes` selection.
-- [ ] **Tracking Hooks**: Implement background tracking for "Request a Consult" and "Member Login" milestones (via Wix CRM/CRM hooks).
+## 🏁 Objectives
+- **Dynamic Visibility**: Toggle 4 primary family containers and their nested subtype boxes.
+- **Smart Formatting**: Currency ("2.5m" → "$2,500,000") and Percentage formatting for all mandate inputs.
+- **Resilient Data Binding**: Ensure Sliders (Ownership Target) and Tags (Sectors) save correctly to the `triageProfiles` collection.
 
-## Phase 2: Triage Preferences Mega-Screen
-**Status**: Visual components verified via screenshots. Logic required to bind containers.
+## 🗺️ UI Mapping (y1-y9)
+- **Shared Area**: Thesis Name, Deal Types, Min Match, Auto Suppress, Geographies, Sectors, Revenue/EBITDA Floors.
+- **Minority**: Stages, Check Size, Ownership (Slider), Hold Time, MOIC, IRR, Team Attributes, GTM, Defensibility, Business Models.
+- **Control**: EV, EBITDA Margin, Leverage (Debt/EBITDA, Coverage), Recap (Rollover, Liquidity).
+- **Real Estate**: Strategy Dropdown + nested Equity/Pref/Debt boxes.
+- **Credit**: Unified PC container.
 
-### 2.1 Logic & Connectivity
-- **Container Binding**: Connect `#minorityContainer`, `#controlContainer`, `#realEstateContainer`, and `#privateCreditContainer` to the `dealTypes` selection tags.
-- **Dynamic Show/Hide**: Implement logic to toggle parent containers based on the active selection in "Preferred Deal Types".
-- **Shared Field Binding**: Ensure the "Shared Top Area" fields are correctly bound to the `#triageSetupDs` dataset.
+## 🛠️ Velo Implementation Tasks
+- [ ] **Registry Sync**: Update `elementRegistry.md` with all y1-y9 IDs. (Completed)
+- [ ] **Visibility Logic**: Refine `updateContainerVisibility()` in `triagePreferences.js` to handle new nested boxes.
+- [ ] **Input Formatting**: Update `FORMATTED_FIELDS` array with missing currency/percent field IDs.
+- [ ] **Validation Loop**: Ensure all required fields (Header + Universal) enable/disable the `#saveSetup` button.
+- [ ] **Preview Bypass**: Verify `TEST_USER_ID` logic allows testing in Wix Preview mode.
 
-### 2.2 Functional Logic (`triagePreferences.js`)
-- **Formatters**: Expand the parser/formatter utility to handle:
-  - Currency ($2.5m -> 2,500,000).
-  - Percentages (18% -> 18).
-- **Active Family Validation**:
-  - Only validate required fields within *revealed* containers.
-  - Ensure "Save Setup" is disabled until requirements are met.
-- **Database Mapping**: Direct mapping of the mega-screen fields to the `triageProfiles` collection.
-
-## Phase 3: Deal Upload & Screening
-- **Upload Flow (`triageUpload.js`)**: 
-  - Association of `wixThesisId` and `wixMemberId` with every upload.
-  - Multi-file handling (Primary Material + Marketing Materials).
-- **Backend Bridge (`data.js`)**:
-  - `afterInsert` hook to trigger Make.com webhooks with the correct JSON payload.
-  - Error catching for failed webhook deliveries.
-
-## Phase 4: Communications & Deal Activity
-- **Triage Card Logic (`triageCard.js`)**:
-  - State-based rendering of actions (Pass, Monitor, Invite, Analyze Yourself).
-  - Redirect/Handling logic for "Invite" and "Pass" automated emails.
-- **Deal Activity Log**:
-  - Create a member-facing view to track their specific screen history and status updates.
-
-## Technical Field Ownership Map
-| Section | Key Fields to Implement |
-| :--- | :--- |
-| **Shared Top** | `thesisName`, `dealTypes`, `matchThreshold`, `companyGeography`, `sectors`, `minRevenue`, `maxRevenue`, `minEbitda` |
-| **Minority** | `stages`, `initialCheckSize`, `ownershipTarget`, `roundRole`, `teamSignals`, `gtm`, `defensibility`, `businessModels`, `ruleOf40` |
-| **Control** | `equityCheckSize`, `enterpriseValue`, `dealRole`, `maxDebtEbitda`, `minCoverage`, `sellerRollover`, `sellerStayOn`, `managementBench` |
-| **Real Estate** | `reStrategy`, `assetType`, `assetGeography`, `equityTicket`, `loanTerm`, `targetIRR`, `targetCoupon`, `ltvLtc`, `dscr`, `debtYield` |
-| **Private Credit** | `lenderRole`, `facilitySize`, `loanTenor`, `targetYield`, `amortization`, `maxLeverage`, `collateral`, `covenantStyle` |
-| **Footer** | `impactLens`, `nuanceNotes` |
-
----
-**Verification Requirement**: 
-Any change to the frontend UI must be cross-referenced with the **"Full Layout Verbatim"** document to ensure exact field alignment.
+## ✅ Verification
+- **Test 1**: Verify "Control" selection expands the Control container.
+- **Test 2**: Verify "RE Equity" selection expands the specific nested Sub-container.
+- **Test 3**: Format "10m" and verify database value is 10,000,000.

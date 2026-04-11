@@ -1,56 +1,67 @@
 # YellowWood UI Element Registry
 
-This registry lists all $w element selectors used across the Triage Mega-Screen and Master Page.
+This registry lists all $w element selectors used across the Triage Mega-Screen.
 
-## 🏢 Global Elements
-   $w('#menu3')   — Main Navigation Menu
-   $w('#triageSetupDs')   — Triage Profiles Dataset
-   $w('#saveSetup')   — Secondary / Global Save Identifier
+## 🏁 Mandate Filters (y1)
+- `#fundThesisNameText`: Text Input
+- `#preferredDealTypes`: Selection Tags
+- `#minimumMatchThresholdSlider`: Slider (0-100)
+- `#autoSuppressLowMatchDealsSwitch`: Switch
 
-## 🏁 Header & General Logic
-   $w('#fundThesisNameText')   — Fund / Thesis Name Input
-   $w('#preferredDealTypes')   — Selection Tags for Strategy (e.g., Minority, Control)
-   $w('#minimumMatchThresholdSlider')   — Match Logic Slider
-   $w('#autoSuppressLowMatchDealsSwitch')   — Auto-Suppress Toggle
+## 🌍 Universal Filters (y2-y6)
+- `#hardStopCompanyLocation`: Selection Tags (Geographies)
+- `#sectorsTags`: Selection Tags
+- `#hardStopMinRevenue`: Text Input (Currency)
+- `#hardStopMaxRevenue`: Text Input (Currency)
+- `#targetMarkets`: Selection Tags (y6)
+- `#impactLens`: Selection Tags (y6)
+- `#nuanceNotes`: Text Box (y5)
+- `#leadOrCoLead`: Switch (y5)
 
-## 🌍 Universal filters (Canonical)
-   $w('#hardStopCompanyLocation')   — Geographic Selection Tags
-   $w('#sectorsTags')   — Sector Selection Tags
-   $w('#hardStopMinRevenue')   — Revenue Floor (Smart Format)
-   $w('#hardStopMaxRevenue')   — Revenue Ceiling (Smart Format)
+## 📦 Main Family Containers
+- `#minorityContainer`: Grouping for all Minority fields (y2-y3)
+- `#controlContainer`: Grouping for all Control fields (y4, y8)
+- `#realEstateContainer`: Grouping for all Real Estate fields (y4, y8)
+- `#creditContainer`: Grouping for all Private Credit fields (y9)
 
-## 📦 Main Containers (Visibility)
-   $w('#minorityContainer')   — Family container for Minority deals
-   $w('#controlContainer')   — Family container for Control deals
-   $w('#realEstateContainer')   — Family container for Real Estate deals
-   $w('#creditContainer')   — Family container for Private Credit deals
+## 💎 Minority Module (y2-y3)
+- `#stages`: Selection Tags
+- `#minimumCheckSize`: Text Input (Currency)
+- `#ownershipTarget`: Slider (y3)
+- `#targetHoldTimes`: Dropdown (y3)
+- `#targetMOIC`: Text Input (Decimal)
+- `#targetIRR`: Text Input (Percent)
+- `#teamAttributes`: Selection Tags (y3)
+- `#gtm`: Selection Tags (y3)
+- `#defensibility`: Selection Tags (y4)
+- `#businessModels`: Selection Tags (y4)
 
-## 💎 Minority Strategy Module
-   $w('#stages')   — Deal Stage Selection Tags (Minority-only)
-   $w('#minimumCheckSize')   — Smart Format Input for Check Size
-   $w('#ownershipTarget')   — Percentage Input for Ownership Max
-   $w('#minoritySafeNoteContainer')   — Sub-container for SAFEs
-   $w('#safeCapRequired')   — Toggle for Cap logic
-   $w('#safeMaxValuationCapContainer')   — Internal Sub-container for Cap Amount
-   $w('#safeMaxValuationCap')   — Smart Format for Cap Amount
-   $w('#safeMinimumDiscountPercent')   — Percentage Input for Discount
-   $w('#minorityPrimaryContainer')   — Sub-container for Primary Equity
-   $w('#primaryMaxValuation')   — Smart Format Input
-   $w('#minorityStructuredContainer')   — Sub-container for Structured Equity
-   $w('#structuredMinimumPreferredReturnPercent')   — Percentage Input
-   $w('#minoritySecondaryContainer')   — Sub-container for Secondaries
-   $w('#secondaryMinimumDiscountPercent')   — Percentage Input
-   $w('#secondaryMaximumSecondaryMixPercent')   — Percentage Input
+### Nested Minority Sub-Boxes (y7)
+- `#minoritySafeNoteContainer`: (Contains `#safeMaxValuationCap`, `#safeMinimumDiscountPercent`)
+- `#minorityPrimaryContainer`: (Contains `#primaryMaxValuation`)
+- `#minorityStructuredContainer`: (Contains `#structuredMinimumPreferredReturnPercent`)
+- `#minoritySecondaryContainer`: (Contains `#secondaryMinimumDiscountPercent`, `#secondaryMaximumSecondaryMixPercent`)
 
-## 📈 Control Strategy Module
-   $w('#hardStopMinEBITDA')   — Smart Format Floor (Control-only)
-   $w('#enterpriseValueText')   — Smart Format Input
-   $w('#controlLeverageContainer')   — Sub-container for LBO/Buyout logic
-   $w('#controlRecapContainer')   — Sub-container for Recap logic
-   $w('#recapMinimumSellerRolloverPercent')   — Percentage Input
-   $w('#recapMaximumLiquidityMixPercent')   — Percentage Input
+## 📈 Control Module (y4, y8)
+- `#hardStopMinEBITDA`: Text Input (Currency)
+- `#enterpriseValueText`: Text Input (Currency)
+- `#minEBITDAMargin`: Text Input (Percent)
+- `#controlLeverageContainer`: (Contains `#maxDebtEBITDA`, `#minCoverage`)
+- `#controlRecapContainer`: (Contains `#recapMinimumSellerRolloverPercent`, `#recapMaximumLiquidityMixPercent`)
 
-## 🏗️ Real Estate Module
-   $w('#reEquityContainer')   — Sub-container for Equity / JV
-   $w('#rePreferredContainer')   — Sub-container for Preferred Equity / Mezz
-   $w('#reDebtContainer')   — Sub-container for Senior Debt
+## 🏗️ Real Estate Module (y4, y8)
+- `#reStrategy`: Dropdown (y4)
+- `#reEquityContainer`: (Equity/JV specific box)
+- `#rePreferredContainer`: (Pref Equity box)
+- `#reDebtContainer`: (Senior Debt box)
+
+## 💰 Private Credit Module (y9)
+- `#creditContainer`: (Main grouping for PC fields)
+- `#pcFacilitySize`: Text Input
+- `#pcTargetYield`: Text Input
+- `#pcMaxLeverage`: Text Input
+
+## 💾 Submission
+- `#saveSetup`: Button (Actual Save trigger)
+- `#triageSetupDs`: Dataset
+
