@@ -19,6 +19,7 @@ $w.onReady(function () {
   const ds = $w('#triageSetupDs');
 
   attachFormattingHandlers();
+  setupHeaderLogic();
 
   ds.onBeforeSave(function () {
     return currentMember.getMember()
@@ -79,6 +80,7 @@ $w.onReady(function () {
         .then(function (item) {
           return ds.refresh().then(function () {
             populateFormattedFields(item);
+            updateContainerVisibility();
           });
         });
     })
@@ -86,6 +88,38 @@ $w.onReady(function () {
       console.error('Triage init error:', err);
     });
 });
+
+function setupHeaderLogic() {
+  const dealTypesEl = getElement('dealTypes');
+  if (dealTypesEl) {
+    dealTypesEl.onChange(() => {
+      updateContainerVisibility();
+    });
+  }
+}
+
+function updateContainerVisibility() {
+  const dealTypesEl = getElement('dealTypes');
+  if (!dealTypesEl) return;
+
+  const selectedTypes = dealTypesEl.value || [];
+  
+  const hasMinority = selectedTypes.some(t => String(t).startsWith('minority_'));
+  const hasControl = selectedTypes.some(t => String(t).startsWith('control_'));
+
+  const minorityContainer = getElement('minorityContainer');
+  const controlContainer = getElement('controlContainer');
+
+  if (minorityContainer) {
+    if (hasMinority) minorityContainer.expand();
+    else minorityContainer.collapse();
+  }
+
+  if (controlContainer) {
+    if (hasControl) controlContainer.expand();
+    else controlContainer.collapse();
+  }
+}
 
 function attachFormattingHandlers() {
   FORMATTED_FIELDS.forEach(function (config) {

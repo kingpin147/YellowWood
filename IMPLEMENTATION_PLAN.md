@@ -2,12 +2,11 @@
 
 This document outlines the phased implementation strategy for the YellowWood investment platform, as defined by the technical flow and layout specifications.
 
-## Phase 1: Foundation & Access Control (Status: In Progress)
+## Phase 1: Foundation & Header (Status: In Progress)
 - [x] **Project Scoping**: Define actors and architecture ([README.md](file:///d:/nouman%20wix%20code/YellowWood/README.md)).
-- [/] **Menu Logic**: Map `#menu3` elements. (Verified structure in `masterPage.js`)
-- [NEW] **Passwordless Login**: Implement frontend logic for `myGenerateSessionTokenFunction` in `login.js`.
-- [ ] **Tracking Hooks**: Implement background tracking for "Request a Consult" and "Member Login" milestones.
-- [ ] **Onboarding Lockdown**: Ensure public visitors cannot bypass vetting to access `/dashboard`.
+- [/] **Header Setup**: Implement `thesisName`, `dealTypes` (chips), `minimumMatchThreshold`, and `autoSuppressLowMatch`.
+- [ ] **Visibility Logic**: Map `#minorityContainer` and `#controlContainer` to display based on `dealTypes` selection.
+- [ ] **Tracking Hooks**: Implement background tracking for "Request a Consult" and "Member Login" milestones (via Wix CRM/CRM hooks).
 
 ## Phase 2: Triage Preferences Mega-Screen
 **Status**: Visual components verified via screenshots. Logic required to bind containers.
