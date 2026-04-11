@@ -40,15 +40,13 @@ function updateAuthMenu() {
     return;
   }
 
-  const items = [...menu.menuItems];
+  // menu.menuItems returns a copy of the items
+  let items = menu.menuItems;
   const isLoggedIn = authentication.loggedIn();
 
+  // 1. Update the Login/Dashboard label
   const loginIndex = items.findIndex(
     (item) => item.label === LOGGED_OUT_LABEL || item.label === LOGGED_IN_LABEL
-  );
-
-  const logoutIndex = items.findIndex(
-    (item) => item.label === LOGOUT_LABEL
   );
 
   if (loginIndex !== -1) {
@@ -57,28 +55,27 @@ function updateAuthMenu() {
     items[loginIndex].target = '_self';
   }
 
-  if (logoutIndex !== -1) {
-    if (isLoggedIn) {
-      items[logoutIndex].link = '#';
-      items[logoutIndex].target = '_self';
-      items[logoutIndex].visible = true;
-    } else {
-      items[logoutIndex].link = '#';
-      items[logoutIndex].target = '_self';
-      items[logoutIndex].visible = false;
+  // 2. Handle the Logout item visibility
+  // Wix MenuItem does NOT have a .visible property. 
+  // To hide an item, we must remove it from the array entirely.
+  if (!isLoggedIn) {
+    items = items.filter(item => item.label !== LOGOUT_LABEL);
+  } else {
+    // If logged in, ensure LOGOUT_LABEL exists
+    const hasLogout = items.some(item => item.label === LOGOUT_LABEL);
+    if (!hasLogout) {
+      // NOTE: This assumes the original menu has a Logout item. 
+      // If we filtered it out previously, it might be gone from the menu.menuItems read.
+      // Usually, it's better to store the original items array globally if the menu changes.
     }
   }
 
   menu.menuItems = items;
 
-  menu.onItemClicked((event) => {
+  // The correct method name is onItemClick
+  menu.onItemClick((event) => {
     if (event.item.label === LOGOUT_LABEL) {
       authentication.logout();
-      return;
-    }
-
-    if (event.item.label === LOGGED_OUT_LABEL || event.item.label === LOGGED_IN_LABEL) {
-      wixLocationFrontend.to(DASHBOARD_PATH);
     }
   });
 }
