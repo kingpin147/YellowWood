@@ -1,83 +1,111 @@
-# YellowWood UI Element Registry (Final MVP Spec)
+# YellowWood UI Element Registry (Revised MVP Spec)
 
-This registry is based on the `triage prefs spec.docx` (Migration Map) and defines the exact hierarchy and IDs for the Wix build.
+This registry is based on the `triage_prefs_spec_revised_mvp_minority_control.docx` (Migration Map) and defines the exact hierarchy, Stacks, and IDs for the Wix build.
 
 ## 🏗️ Structure Hierarchy
 - `#triagePreferencesSection`: Main Page Section
 - `#shellContainer`: Outer shell
 - `#masterVerticalStack`: Master vertical stack
-- `#universalBlock`: Universal Filters (Mandate Header + Shared Prefs)
-- `#minorityBlock`: Minority Family Container (Conditional)
-- `#controlBlock`: Control Family Container (Conditional)
-- `#submissionBlock`: Footer Overlay / Save Block
+- `#topSharedContainer`: Top Shared Filters Container
+- `#minorityContainer`: Minority Family Container (Conditional)
+- `#controlContainer`: Control Family Container (Conditional)
+- `#bottomActionsContainer`: Footer / Submission Container
+- `#triageSetupDs`: Dataset (triageProfiles)
 
 ---
 
-## 🌍 Universal Block (`#universalBlock`)
-*These fields are shared or independent of deal type.*
+## 🌍 Top Shared Block (`#topSharedContainer`)
+*Owned by `#topSharedStack`. Singleton wide gates.*
 
-### 1. Header / Setup
-- `#fundThesisNameText`: Thesis Name (Label: "Thesis Name")
-- `#preferredDealTypes`: Selection Tags (Launch list: 7 Minority + Control values)
-- `#minimumMatchThresholdSlider`: Slider
-- `#autoSuppressLowMatchDealsSwitch`: Switch
+### 1. Header & Primary Gate
+- `#headerTitleText`: "Mandate Filters" header
+- `#headerHelperText`: Helper text
+- `#rowNameAndControlsStack`: Internal horizontal stack
+    - `#fundThesisNameText`: Text Input (Fund / Thesis Name)
+    - `#minimumMatchThresholdSlider`: Slider (Minimum Match Threshold)
+    - `#autoSuppressToggle`: Switch (Auto Suppress Low-Match Deals)
+- `#preferredDealTypes`: Selection Tags (Preferred Deal Types)
 
-### 2. Mandatory Filters
-- `#stages`: Selection Tags (Conditional: Only show if Minority selected)
-- `#hardStopCompanyLocation`: Selection Tags (Geography)
-- `#sectorsTags`: Selection Tags
-- `#hardStopMinRevenue`: Text Input (Currency)
-- `#hardStopMaxRevenue`: Text Input (Currency)
-- `#hardStopMinEBITDA`: Text Input (Currency) (Conditional: Only show if Control selected)
-- `#minimumCheckSize`: Text Input (Currency)
+### 2. Company Universe (`#rowCompanyUniverseStack`)
+- `#hardStopCompanyLocation`: Selection Tags (Company Geography)
+- `#hardStopMinRevenue`: Text Input (Minimum Revenue)
+- `#hardStopMaxRevenue`: Text Input (Maximum Revenue)
 
-### 3. Universal Preferences
-- `#targetHoldTimes`: Dropdown
-- `#ownershipTarget`: Slider
-- `#targetMOIC`: Text Input
-- `#targetIRR`: Text Input
-- `#leadOrCoLead`: Switch
-- `#teamAttributes`: Selection Tags (Team / Founder signals)
-- `#defensibility`: Selection Tags
-- `#gtm`: Selection Tags
-- `#businessModels`: Selection Tags
-- `#profitabilityPreference`: Dropdown/Tags (Enum: Not a boolean switch)
-- `#ruleOf40`: Text Input/Slider (Preference)
+### 3. Economics (`#rowSharedEconomicsStack`)
+- `#minEbitdaContainer`: Micro-wrapper for EBITDA (Collapses for non-control)
+    - `#hardStopMinEBITDA`: Text Input (Minimum EBITDA)
+- `#minimumCheckSize`: Text Input (Minimum Capital Deployed)
 
----
+### 4. Taxonomy & Full Row
+- `#sectorsTags`: Selection Tags (Sectors)
+- `#targetMarkets`: Selection Tags (Target Markets)
 
-## 💎 Minority Module Block (`#minorityBlock`)
-*Container for Minority-specific underwriting mechanics. Collapsed by default.*
-
-- `#minorityStack`: Internal vertical stack
-- `#requiredProtectionFeaturesTags`: Minority Structured (Appendix B)
-- `#allowedSellerTypesTags`: Minority Secondary (Appendix B)
-- `#pricingBasisTags`: Minority Primary (Appendix B)
-- `#boardPreferenceTags`: Board/Observer Preference
-- `#proRataRightsTags`: Pro-Rata Rights Preference
-- `#safeCapRequired`: Switch (Toggle for SAFE Valuation field)
-- `#safeMaxValuationCap`: (Nested inside safe container)
+### 5. Returns (`#rowReturnsStack`)
+- `#targetHoldTimes`: Dropdown (Target Hold Time)
+- `#targetIRR`: Text Input (Target IRR)
+- `#targetMOIC`: Text Input (Target MOIC)
 
 ---
 
-## 📈 Control Module Block (`#controlBlock`)
-*Container for Control-specific underwriting mechanics. Collapsed by default.*
+## 💎 Minority Module Block (`#minorityContainer`)
+*Owned by `#minorityStack`. Collapsed by default.*
 
-- `#controlStack`: Internal vertical stack
-- `#enterpriseValueText`: Text Input (Currency)
-- `#coverageMetricTags`: Coverage Metric checklist (Appendix B)
-- `#sellerRolloverPreferenceTags`: Rollover checklist
-- `#sellerStayOnPreferenceTags`: Stay-on checklist
-- `#managementTransitionReadinessTags`: Transition checklist
-- `#businessQualityTags`: Quality checklists
-- `#complexityAppetiteTags`: Complexity appetite checklists
+### 1. Core Minority
+- `#minorityHeaderText`: "Minority Preferences" header
+- `#stages`: Selection Tags (Stages)
+- `#minorityCoreRowStack`:
+    - `#ownershipTarget`: Slider (Ownership Target)
+    - `#profitabilityPreference`: Dropdown/Tags (Profitability Preference)
+    - `#ruleOf40`: Text Input (Rule of 40)
+- `#teamFounderSignals`: Selection Tags (Team / Founder Signals)
+- `#gtmTags`: Selection Tags (GTM)
+- `#defensibilityTags`: Selection Tags (Defensibility)
+- `#businessModels`: Selection Tags (Business Models)
+
+### 2. Conditional Sub-Containers
+- `#minoritySafeNoteContainer`: (SAFE/Note)
+    - `#safeCapRequired`: Switch
+    - `#safeMaxValuationCap`: Text Input
+    - `#safeMinimumDiscountPercent`: Text Input
+- `#minorityPrimaryContainer`: (Primary Equity)
+    - `#primaryMaxValuation`: Text Input
+    - `#boardObserverPreference`: Selection Tags
+    - `#proRataPreference`: Selection Tags
+- `#minorityStructuredContainer`: (Structured Equity)
+    - `#structuredMinimumPreferredReturnPercent`: Text Input
+    - `#structuredProtectionTerms`: Selection Tags
+- `#minoritySecondaryContainer`: (Secondaries)
+    - `#secondaryMinimumDiscountPercent`: Text Input
+    - `#secondaryMaximumSecondaryMixPercent`: Text Input
 
 ---
 
-## 💾 Submission Block (`#submissionBlock`)
-*Thesis-wide overlays and save button.*
+## 📈 Control Module Block (`#controlContainer`)
+*Owned by `#controlStack`. Collapsed by default.*
+
+### 1. Core Control
+- `#controlHeaderText`: "Control Preferences" header
+- `#controlCoreRowStack`:
+    - `#enterpriseValueText`: Text Input (Enterprise Value)
+    - `#controlRequirement`: Selection Tags
+    - `#sellerStayOnPreference`: Selection Tags
+- `#managementBench`: Selection Tags (Management Bench / Transition Readiness)
+- `#businessQuality`: Selection Tags (Business Quality)
+- `#complexityAppetite`: Selection Tags (Complexity Appetite)
+
+### 2. Conditional Sub-Containers
+- `#controlLeverageContainer`: (LBO/Recap)
+    - `#maxDebtEBITDA`: Text Input (Max Debt / EBITDA)
+    - `#minimumCoverage`: Text Input (Minimum Coverage)
+- `#controlRecapContainer`: (Recap)
+    - `#recapMinimumSellerRolloverPercent`: Text Input
+    - `#recapMaximumLiquidityMixPercent`: Text Input
+
+---
+
+## 💾 Submission Block (`#bottomActionsContainer`)
+*Owned by `#bottomActionsStack`.*
 
 - `#impactLens`: Selection Tags
 - `#nuanceNotes`: Text Box (Long Text)
-- `#triageSaveButton`: Button
-- `#triageSetupDs`: Dataset
+- `#saveSetup`: Button (Save Setup)
