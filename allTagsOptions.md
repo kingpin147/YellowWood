@@ -1,16 +1,14 @@
---- YELLOWWOOD TRIAGE ELEMENT IDS (EXHAUSTIVE LIST) ---
+--- YELLOWWOOD TRIAGE ELEMENT IDS (EXHAUSTIVE LIST - REVISED MVP) ---
 
 // --- 1. CORE STRUCTURE ---
-$w('#triagePreferencesSection')
-$w('#shellContainer')
+$w('#currentTriageSection')
+$w('#triageShellContainer')
+$w('#triageVerticalStack')
 $w('#triageSetupDs')
-$w('#masterVerticalStack')
-$w('#topSharedContainer')
-$w('#minorityContainer')
-$w('#controlContainer')
-$w('#bottomActionsContainer')
 
-// --- 2. HEADER & PRIMARY GATE ---
+// --- 2. SHARED / TOP MODULE (#topSharedContainer) ---
+$w('#topSharedContainer')
+$w('#topSharedStack')
 $w('#headerTitleText')
 $w('#headerHelperText')
 $w('#rowNameAndControlsStack')
@@ -19,7 +17,7 @@ $w('#minimumMatchThresholdSlider')
 $w('#autoSuppressToggle')
 $w('#preferredDealTypes')
 
-// --- 3. SHARED ROWS (UNIVERSAL) ---
+// --- 3. UNIVERSAL SCREENERS ---
 $w('#rowCompanyUniverseStack')
 $w('#hardStopCompanyLocation')
 $w('#hardStopMinRevenue')
@@ -37,48 +35,51 @@ $w('#rowReturnsStack')
 $w('#targetHoldTimes')
 $w('#targetIRR')
 $w('#targetMOIC')
-$w('#hardStopRuleOf40')
 
-// --- 4. MINORITY MODULE ---
+// --- 4. MINORITY MODULE (#minorityContainer) ---
+$w('#minorityContainer')
 $w('#minorityStack')
 $w('#minorityHeaderText')
 $w('#stages')
 $w('#minorityCoreRowStack')
 $w('#ownershipTarget')
 $w('#profitabilityPreference')
+$w('#ruleOf40')
+
+$w('#minorityGovernanceRowStack')
+$w('#boardObserverPreference')
+$w('#proRataPreference')
+
 $w('#teamFounderSignals')
 $w('#gtmTags')
 $w('#defensibilityTags')
 $w('#businessModels')
 
-// Minority: SAFE / Note
+// Minority Sub-Containers
 $w('#minoritySafeNoteContainer')
 $w('#safeCapRequired')
 $w('#safeMaxValuationCapContainer')
 $w('#safeMaxValuationCap')
 $w('#safeMinimumDiscountPercent')
 
-// Minority: Primary Equity
 $w('#minorityPrimaryContainer')
 $w('#primaryMaxValuation')
-$w('#boardObserverPreference')
-$w('#proRataPreference')
 
-// Minority: Structured Equity
 $w('#minorityStructuredContainer')
 $w('#structuredMinimumPreferredReturnPercent')
 $w('#structuredProtectionTerms')
 
-// Minority: Secondaries
 $w('#minoritySecondaryContainer')
 $w('#secondaryMinimumDiscountPercent')
 $w('#secondaryMaximumSecondaryMixPercent')
 
-// --- 5. CONTROL MODULE ---
+// --- 5. CONTROL MODULE (#controlContainer) ---
+$w('#controlContainer')
 $w('#controlStack')
 $w('#controlHeaderText')
 $w('#controlCoreRowStack')
-$w('#enterpriseValueText')
+$w('#ev_min')
+$w('#ev_max')
 $w('#controlRequirement')
 $w('#sellerStayOnPreference')
 
@@ -86,17 +87,20 @@ $w('#managementBench')
 $w('#businessQuality')
 $w('#complexityAppetite')
 
-// Control: Leverage (LBO / Recap)
+// Control Sub-Containers
 $w('#controlLeverageContainer')
+$w('#controlLeverageStack')
 $w('#maxDebtEBITDA')
 $w('#minimumCoverage')
 
-// Control: Recap
 $w('#controlRecapContainer')
+$w('#controlRecapStack')
 $w('#recapMinimumSellerRolloverPercent')
 $w('#recapMaximumLiquidityMixPercent')
 
-// --- 6. ACTIONS & NOTES ---
+// --- 6. ACTIONS & NOTES (#bottomActionsContainer) ---
+$w('#bottomActionsContainer')
+$w('#bottomActionsStack')
 $w('#impactLens')
 $w('#nuanceNotes')
 $w('#saveSetup')
