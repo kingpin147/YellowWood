@@ -6,32 +6,7 @@ import wixData from 'wix-data';
  * Registry of fields that require numeric/currency/percent formatting.
  * IDs updated to match 'new preferences' Excel spec.
  */
-const FORMATTED_FIELDS = [
-  { elementId: 'targetIRR',                              fieldId: 'targetIRR',                              type: 'percent'  },
-  { elementId: 'ownershipTarget',                         fieldId: 'ownershipTarget',                         type: 'percent'  },
-  { elementId: 'ruleOf40',                                fieldId: 'ruleOf40',                                type: 'percent'  },
-  { elementId: 'hardStopMinEBITDA',                       fieldId: 'hardStopMinEBITDA',                       type: 'currency' },
-  { elementId: 'minimumCheckSize',                       fieldId: 'minimumCheckSize',                       type: 'currency' },
-  { elementId: 'hardStopMinRevenue',                     fieldId: 'hardStopMinRevenue',                     type: 'currency' },
-  { elementId: 'hardStopMaxRevenue',                     fieldId: 'hardStopMaxRevenue',                     type: 'currency' },
-  
-  // Minority Subtypes
-  { elementId: 'safeMaxValuationCap',                     fieldId: 'safeMaxValuationCap',                     type: 'currency' },
-  { elementId: 'safeMinimumDiscountPercent',              fieldId: 'safeMinimumDiscountPercent',              type: 'percent'  },
-  { elementId: 'primaryMaxValuation',                     fieldId: 'primaryMaxValuation',                     type: 'currency' },
-  { elementId: 'structuredMinimumPreferredReturnPercent',  fieldId: 'structuredMinimumPreferredReturnPercent',  type: 'percent'  },
-  { elementId: 'secondaryMinimumDiscountPercent',         fieldId: 'secondaryMinimumDiscountPercent',         type: 'percent'  },
-  { elementId: 'secondaryMaximumSecondaryMixPercent',      fieldId: 'secondaryMaximumSecondaryMixPercent',      type: 'percent'  },
-
-  // Control Subtypes / EV Split
-  { elementId: 'ev_min',                                  fieldId: 'ev_min',                                  type: 'currency' },
-  { elementId: 'ev_max',                                  fieldId: 'ev_max',                                  type: 'currency' },
-  { elementId: 'maxDebtEBITDA',                           fieldId: 'maxDebtEBITDA',                           type: 'currency' },
-  { elementId: 'minimumCoverage',                         fieldId: 'minimumCoverage',                         type: 'percent'  },
-  { elementId: 'recapMinimumSellerRolloverPercent',       fieldId: 'recapMinimumSellerRolloverPercent',       type: 'percent'  },
-  { elementId: 'recapMaximumLiquidityMixPercent',         fieldId: 'recapMaximumLiquidityMixPercent',         type: 'percent'  },
-  { elementId: 'targetMOIC',                             fieldId: 'targetMOIC',                             type: 'multiplier' }
-];
+let FORMATTED_FIELDS = [];
 
 /**
  * Deal type mappings. 
@@ -85,6 +60,33 @@ const CONTROL_VALUES = [
 $w.onReady(function () {
   if (wixWindowFrontend.rendering.env !== 'browser') return;
 
+  FORMATTED_FIELDS = [
+    { element: $w('#targetIRR'),                              fieldId: 'targetIRR',                              type: 'percent'  },
+    { element: $w('#ownershipTarget'),                         fieldId: 'ownershipTarget',                         type: 'percent'  },
+    { element: $w('#ruleOf40'),                                fieldId: 'ruleOf40',                                type: 'percent'  },
+    { element: $w('#hardStopMinEBITDA'),                       fieldId: 'hardStopMinEBITDA',                       type: 'currency' },
+    { element: $w('#minimumCheckSize'),                       fieldId: 'minimumCheckSize',                       type: 'currency' },
+    { element: $w('#hardStopMinRevenue'),                     fieldId: 'hardStopMinRevenue',                     type: 'currency' },
+    { element: $w('#hardStopMaxRevenue'),                     fieldId: 'hardStopMaxRevenue',                     type: 'currency' },
+    
+    // Minority Subtypes
+    { element: $w('#safeMaxValuationCap'),                     fieldId: 'safeMaxValuationCap',                     type: 'currency' },
+    { element: $w('#safeMinimumDiscountPercent'),              fieldId: 'safeMinimumDiscountPercent',              type: 'percent'  },
+    { element: $w('#primaryMaxValuation'),                     fieldId: 'primaryMaxValuation',                     type: 'currency' },
+    { element: $w('#structuredMinimumPreferredReturnPercent'),  fieldId: 'structuredMinimumPreferredReturnPercent',  type: 'percent'  },
+    { element: $w('#secondaryMinimumDiscountPercent'),         fieldId: 'secondaryMinimumDiscountPercent',         type: 'percent'  },
+    { element: $w('#secondaryMaximumSecondaryMixPercent'),      fieldId: 'secondaryMaximumSecondaryMixPercent',      type: 'percent'  },
+
+    // Control Subtypes / EV Split
+    { element: $w('#enterpriseValueMin'),                                  fieldId: 'enterpriseValueMin',                                  type: 'currency' },
+    { element: $w('#enterpriseValueMax'),                                  fieldId: 'enterpriseValueMax',                                  type: 'currency' },
+    { element: $w('#maxDebtEBITDA'),                           fieldId: 'maxDebtEBITDA',                           type: 'currency' },
+    { element: $w('#minimumCoverage'),                         fieldId: 'minimumCoverage',                         type: 'percent'  },
+    { element: $w('#recapMinimumSellerRolloverPercent'),       fieldId: 'recapMinimumSellerRolloverPercent',       type: 'percent'  },
+    { element: $w('#recapMaximumLiquidityMixPercent'),         fieldId: 'recapMaximumLiquidityMixPercent',         type: 'percent'  },
+    { element: $w('#targetMOIC'),                             fieldId: 'targetMOIC',                             type: 'multiplier' }
+  ];
+
   const ds = $w('#triageSetupDs');
 
   attachFormattingHandlers();
@@ -93,8 +95,7 @@ $w.onReady(function () {
   ds.onBeforeSave(function () {
     const item = ds.getCurrentItem();
     if (!item) {
-      console.warn('Triage: No current item in dataset. Save aborted.');
-      return false; // Prevent save if no item
+      console.warn('Triage: No current item in dataset. Proceeding with save anyway.');
     }
 
     return currentMember.getMember()
@@ -105,8 +106,8 @@ $w.onReady(function () {
         ds.setFieldValue('title', 'Triage Setup - ' + member._id);
 
         FORMATTED_FIELDS.forEach(function (config) {
-          const el = getElement(config.elementId);
-          if (!el) return;
+          const el = config.element;
+          if (!el || !el.id) return;
 
           const raw = config.type === 'currency'
             ? parseCurrency(el.value)
@@ -156,7 +157,7 @@ $w.onReady(function () {
 });
 
 function setupHeaderLogic() {
-  const pdt = getElement('preferredDealTypes');
+  const pdt = $w('#preferredDealTypes');
   if (pdt && pdt.options) {
     // 1. Shorten labels while preserving stored values
     const allowedValues = Object.values(DEAL_TYPES).map(t => t.value);
@@ -174,17 +175,16 @@ function setupHeaderLogic() {
   }
 
   // Mandatory Gate Listeners
-  ['fundThesisNameText', 'preferredDealTypes', 'minimumMatchThresholdSlider'].forEach(id => {
-    const el = getElement(id);
+  [ $w('#fundThesisNameText'), $w('#preferredDealTypes'), $w('#minimumMatchThresholdSlider') ].forEach(el => {
     if (el && el.onChange) el.onChange(() => validateForm());
   });
 
   // Minority SAFE: Max Cap Toggle
-  const safeCapRequiredEl = getElement('safeCapRequired');
+  const safeCapRequiredEl = $w('#safeCapRequired');
   if (safeCapRequiredEl && safeCapRequiredEl.onChange) {
     safeCapRequiredEl.onChange(() => {
-      const isVisible = (safeCapRequiredEl.value === true || safeCapRequiredEl.value === 'Yes');
-      toggleSubContainer('safeMaxValuationCapContainer', isVisible);
+      const isVisible = (safeCapRequiredEl.value === 'true' || safeCapRequiredEl.value === 'Yes');
+      toggleSubContainer($w('#safeMaxValuationCapContainer'), isVisible);
     });
   }
 
@@ -196,7 +196,7 @@ function setupHeaderLogic() {
  * Uses exact checks for DEAL_TYPES values.
  */
 function updateContainerVisibility() {
-  const pdt = getElement('preferredDealTypes');
+  const pdt = $w('#preferredDealTypes');
   if (!pdt) return;
 
   const selected = pdt.value || [];
@@ -207,68 +207,65 @@ function updateContainerVisibility() {
 
   // 1. Shared Lower Rows (Expand if any deal type selected)
   [
-    'rowCompanyUniverseStack', 'rowSharedEconomicsStack', 'sectorsTags', 
-    'targetMarkets', 'rowReturnsStack'
-  ].forEach(id => {
-    const el = getElement(id);
+    $w('#rowCompanyUniverseContainer'), $w('#rowSharedEconomicsContainer'), $w('#sectorsTags'), 
+    $w('#targetMarkets'), $w('#rowReturnsContainer')
+  ].forEach(el => {
     if (el && typeof el.expand === 'function') {
       anySelected ? el.expand() : el.collapse();
     }
   });
 
   // 2. Family Blocks
-  const minC = getElement('minorityContainer');
-  const conC = getElement('controlContainer');
+  const minC = $w('#minorityContainer');
+  const conC = $w('#controlContainer');
 
   if (minC && typeof minC.expand === 'function') hasMinority ? minC.expand() : minC.collapse();
   if (conC && typeof conC.expand === 'function') hasControl ? conC.expand() : conC.collapse();
 
   // 3. Independent Min EBITDA (Control only)
-  const ebitdaC = getElement('minEbitdaContainer');
+  const ebitdaC = $w('#minEbitdaContainer');
   if (ebitdaC && typeof ebitdaC.expand === 'function') hasControl ? ebitdaC.expand() : ebitdaC.collapse();
 
   // 4. Minority Subtypes
-  toggleSubContainer('minoritySafeNoteContainer', selected.includes(DEAL_TYPES.MINORITY_SAFE.value));
-  toggleSubContainer('minorityPrimaryContainer', selected.includes(DEAL_TYPES.MINORITY_PRIMARY.value));
-  toggleSubContainer('minorityStructuredContainer', selected.includes(DEAL_TYPES.MINORITY_STRUCTURED.value));
-  toggleSubContainer('minoritySecondaryContainer', selected.includes(DEAL_TYPES.MINORITY_SECONDARY.value));
+  toggleSubContainer($w('#minoritySafeNoteContainer'), selected.includes(DEAL_TYPES.MINORITY_SAFE.value));
+  toggleSubContainer($w('#minorityPrimaryContainer'), selected.includes(DEAL_TYPES.MINORITY_PRIMARY.value));
+  toggleSubContainer($w('#minorityStructuredContainer'), selected.includes(DEAL_TYPES.MINORITY_STRUCTURED.value));
+  toggleSubContainer($w('#minoritySecondaryContainer'), selected.includes(DEAL_TYPES.MINORITY_SECONDARY.value));
 
   // Persistence for SAFE cap
-  const safeCapRequiredEl = getElement('safeCapRequired');
+  const safeCapRequiredEl = $w('#safeCapRequired');
   if (safeCapRequiredEl && selected.includes(DEAL_TYPES.MINORITY_SAFE.value)) {
-    const isVisible = (safeCapRequiredEl.value === true || safeCapRequiredEl.value === 'Yes');
-    toggleSubContainer('safeMaxValuationCapContainer', isVisible);
+    const isVisible = (safeCapRequiredEl.value === 'true' || safeCapRequiredEl.value === 'Yes');
+    toggleSubContainer($w('#safeMaxValuationCapContainer'), isVisible);
   }
 
   // 5. Control Subtypes
   const hasLeverage = selected.includes(DEAL_TYPES.CONTROL_LBO.value) || selected.includes(DEAL_TYPES.CONTROL_RECAP.value);
-  toggleSubContainer('controlLeverageContainer', hasLeverage);
-  toggleSubContainer('controlRecapContainer', selected.includes(DEAL_TYPES.CONTROL_RECAP.value));
+  toggleSubContainer($w('#controlLeverageContainer'), hasLeverage);
+  toggleSubContainer($w('#controlRecapContainer'), selected.includes(DEAL_TYPES.CONTROL_RECAP.value));
 }
 
 function validateForm() {
-  const saveBtn = getElement('saveSetup');
+  const saveBtn = $w('#saveSetup');
   if (!saveBtn || typeof saveBtn.enable !== 'function') return;
 
-  const requiredGate = ['fundThesisNameText', 'preferredDealTypes'];
+  const requiredGate = [ $w('#fundThesisNameText'), $w('#preferredDealTypes') ];
   const requiredUniversal = [
-    'hardStopCompanyLocation', 'sectorsTags', 'hardStopMinRevenue', 
-    'hardStopMaxRevenue', 'minimumCheckSize'
+    $w('#hardStopCompanyLocation'), $w('#sectorsTags'), $w('#hardStopMinRevenue'), 
+    $w('#hardStopMaxRevenue'), $w('#minimumCheckSize')
   ];
 
   let isValid = true;
 
   // Check Mandatory Gate
-  requiredGate.forEach(id => {
-    const el = getElement(id);
+  requiredGate.forEach(el => {
     if (!el || !el.value || (Array.isArray(el.value) && el.value.length === 0)) isValid = false;
   });
 
   // Check Universal (only if something is selected)
-  const pdt = getElement('preferredDealTypes');
+  const pdt = $w('#preferredDealTypes');
   if (pdt && pdt.value && pdt.value.length > 0) {
-    requiredUniversal.forEach(id => {
-      const el = getElement(id);
+    requiredUniversal.forEach(el => {
       if (!el || !el.value || (Array.isArray(el.value) && el.value.length === 0)) isValid = false;
     });
   }
@@ -278,30 +275,18 @@ function validateForm() {
 
 /** HELPER UTILITIES **/
 
-function toggleSubContainer(id, show) {
-  const el = getElement(id);
+function toggleSubContainer(el, show) {
   if (el && typeof el.expand === 'function') {
     show ? el.expand() : el.collapse();
   }
 }
 
-/**
- * Safe Element Selector
- * Returns the element if it exists in the DOM, otherwise returns null.
- */
-function getElement(id) {
-  try {
-    const el = $w('#' + id);
-    return (el && el.id === id) ? el : null;
-  } catch (e) {
-    return null;
-  }
-}
+
 
 function attachFormattingHandlers() {
   FORMATTED_FIELDS.forEach(config => {
-    const el = getElement(config.elementId);
-    if (!el) return;
+    const el = config.element;
+    if (!el || !el.id) return;
 
     if (el.onFocus) {
       el.onFocus(() => {
@@ -350,8 +335,8 @@ function attachFormattingHandlers() {
 function populateFormattedFields(item) {
   if (!item) return;
   FORMATTED_FIELDS.forEach(config => {
-    const el = getElement(config.elementId);
-    if (!el) return;
+    const el = config.element;
+    if (!el || !el.id) return;
     const raw = item[config.fieldId];
     if (raw === null || raw === undefined || raw === '') {
       el.value = '';
@@ -365,8 +350,8 @@ function populateFormattedFields(item) {
 
 function formatAllForDisplay() {
   FORMATTED_FIELDS.forEach(config => {
-    const el = getElement(config.elementId);
-    if (!el || !el.value) return;
+    const el = config.element;
+    if (!el || !el.id || !el.value) return;
     let p;
     if (config.type === 'currency') p = parseCurrency(el.value);
     else if (config.type === 'percent') p = parsePercent(el.value);
